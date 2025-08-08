@@ -80,63 +80,67 @@
         
         <div class="control-group">
             <label>Queerness</label>
-            <input type="range" id="queerness" min="0" max="100" value="50" step="1">
-            <div class="value-display" id="queerness-value">50</div>
+            <input type="range" id="queerness" min="0" max="1" value="0.5" step="0.01">
+            <div class="value-display" id="queerness-value">0.5</div>
         </div>
         
         <div class="control-group">
             <label>Clinginess</label>
-            <input type="range" id="clinginess" min="0" max="100" value="50" step="1">
-            <div class="value-display" id="clinginess-value">50</div>
+            <input type="range" id="clinginess" min="0" max="1" value="0.5" step="0.01">
+            <div class="value-display" id="clinginess-value">0.5</div>
         </div>
         
         <div class="control-group">
             <label>Confidence</label>
-            <input type="range" id="confidence" min="0" max="100" value="50" step="1">
-            <div class="value-display" id="confidence-value">50</div>
+            <input type="range" id="confidence" min="0" max="1" value="0.5" step="0.01">
+            <div class="value-display" id="confidence-value">0.5</div>
         </div>
         
         <div class="control-group">
             <label>Extraversion</label>
-            <input type="range" id="extraversion" min="0" max="100" value="50" step="1">
-            <div class="value-display" id="extraversion-value">50</div>
+            <input type="range" id="extraversion" min="0" max="1" value="0.5" step="0.01">
+            <div class="value-display" id="extraversion-value">0.5</div>
         </div>
         
         <div class="control-group">
             <label>Rage</label>
-            <input type="range" id="rage" min="0" max="100" value="20" step="1">
-            <div class="value-display" id="rage-value">20</div>
+            <input type="range" id="rage" min="0" max="1" value="0.2" step="0.01">
+            <div class="value-display" id="rage-value">0.2</div>
         </div>
         
         <div class="control-group">
             <label>Boid Count</label>
-            <input type="range" id="boidCount" min="10" max="500" value="100" step="10">
+            <input type="range" id="boidCount" min="10" max="200" value="100" step="10">
             <div class="value-display" id="boidCount-value">100</div>
         </div>
         
         <h3>Boid Types</h3>
         <div>
-            <span class="type-indicator" style="background: #ff0066;"></span>Heart (Matesprit)
+            <span class="type-indicator" style="background: #ff0066;"></span>Heart (Matesprit ♥)
         </div>
         <div>
-            <span class="type-indicator" style="background: #00ffcc;"></span>Diamond (Moirail)
+            <span class="type-indicator" style="background: #00ffcc;"></span>Diamond (Moirail ♦)
         </div>
         <div>
-            <span class="type-indicator" style="background: #333333;"></span>Spade (Kismesis)
+            <span class="type-indicator" style="background: #333333;"></span>Spade (Kismesis ♠)
         </div>
         <div>
-            <span class="type-indicator" style="background: #ffcc00;"></span>Club (Auspistice)
+            <span class="type-indicator" style="background: #ffcc00;"></span>Club (Auspistice ♣)
         </div>
         
         <div class="instructions">
             <strong>Controls:</strong><br>
             • Left click: Create impulse<br>
-            • Right click: Create gravity point<br>
-            • Space: Reset simulation
+            • Right click: Create/remove gravity point<br>
+            • Space: Reset simulation<br><br>
+            <strong>Relationships:</strong><br>
+            • Matesprits reproduce when close<br>
+            • Moirails calm each other<br>
+            • Kismesis have chaotic orbits<br>
+            • Auspistice mediate conflicts
         </div>
     </div>
     
-    <script src="boids.js"></script>
     <script src="sketch.js"></script>
 </body>
 </html>

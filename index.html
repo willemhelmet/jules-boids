@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Queer Boids Simulation</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.7.0/p5.min.js"></script>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+            background: #111;
+        }
+        
+        #controls {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            width: 280px;
+            max-height: calc(100vh - 40px);
+            overflow-y: auto;
+        }
+        
+        .control-group {
+            margin-bottom: 15px;
+        }
+        
+        .control-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 12px;
+            color: #ccc;
+        }
+        
+        .control-group input[type="range"] {
+            width: 100%;
+            margin-bottom: 2px;
+        }
+        
+        .value-display {
+            font-size: 11px;
+            color: #888;
+            text-align: right;
+        }
+        
+        h3 {
+            margin: 0 0 15px 0;
+            font-size: 16px;
+            color: #fff;
+            border-bottom: 1px solid #444;
+            padding-bottom: 5px;
+        }
+        
+        .type-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            margin-right: 5px;
+            border-radius: 2px;
+        }
+        
+        .instructions {
+            font-size: 11px;
+            color: #aaa;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #444;
+        }
+    </style>
+</head>
+<body>
+    <div id="controls">
+        <h3>Boid Parameters</h3>
+        
+        <div class="control-group">
+            <label>Queerness</label>
+            <input type="range" id="queerness" min="0" max="100" value="50" step="1">
+            <div class="value-display" id="queerness-value">50</div>
+        </div>
+        
+        <div class="control-group">
+            <label>Clinginess</label>
+            <input type="range" id="clinginess" min="0" max="100" value="50" step="1">
+            <div class="value-display" id="clinginess-value">50</div>
+        </div>
+        
+        <div class="control-group">
+            <label>Confidence</label>
+            <input type="range" id="confidence" min="0" max="100" value="50" step="1">
+            <div class="value-display" id="confidence-value">50</div>
+        </div>
+        
+        <div class="control-group">
+            <label>Extraversion</label>
+            <input type="range" id="extraversion" min="0" max="100" value="50" step="1">
+            <div class="value-display" id="extraversion-value">50</div>
+        </div>
+        
+        <div class="control-group">
+            <label>Rage</label>
+            <input type="range" id="rage" min="0" max="100" value="20" step="1">
+            <div class="value-display" id="rage-value">20</div>
+        </div>
+        
+        <div class="control-group">
+            <label>Boid Count</label>
+            <input type="range" id="boidCount" min="10" max="500" value="100" step="10">
+            <div class="value-display" id="boidCount-value">100</div>
+        </div>
+        
+        <h3>Boid Types</h3>
+        <div>
+            <span class="type-indicator" style="background: #ff0066;"></span>Heart (Matesprit)
+        </div>
+        <div>
+            <span class="type-indicator" style="background: #00ffcc;"></span>Diamond (Moirail)
+        </div>
+        <div>
+            <span class="type-indicator" style="background: #333333;"></span>Spade (Kismesis)
+        </div>
+        <div>
+            <span class="type-indicator" style="background: #ffcc00;"></span>Club (Auspistice)
+        </div>
+        
+        <div class="instructions">
+            <strong>Controls:</strong><br>
+            • Left click: Create impulse<br>
+            • Right click: Create gravity point<br>
+            • Space: Reset simulation
+        </div>
+    </div>
+    
+    <script src="boids.js"></script>
+    <script src="sketch.js"></script>
+</body>
+</html>
